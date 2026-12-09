@@ -1,0 +1,10 @@
+{
+  "name": "nova-reset-studio",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Sitio Conoce NOVA y Test Ikigai Profesional",
+  "dependencies": {
+    "nodemailer": "^9.0.6"
+  }
+}
