@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05090d">
+  <meta name="description" content="Descubre tus fortalezas e intereses y recibe un reporte personal del Test Ikigai Profesional de NOVA RESET STUDIO.">
+  <title>Test Ikigai Profesional — NOVA RESET STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="test-header">
+    <a class="test-brand" href="index.html#nova" aria-label="Volver a NOVA RESET STUDIO">
+      <svg class="test-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="test-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60d9dc"/><stop offset=".55" stop-color="#9a70ed"/><stop offset="1" stop-color="#e6ad9b"/></linearGradient></defs>
+        <path d="M20 1 24.8 15.2 39 20l-14.2 4.8L20 39l-4.8-14.2L1 20l14.2-4.8Z" fill="url(#test-gem)"/>
+        <path d="M20 1v38M1 20h38" stroke="#fff" stroke-opacity=".42" stroke-width=".65"/>
+      </svg>
+      <span><strong>NOVA</strong><small>RESET STUDIO</small></span>
+    </a>
+    <nav aria-label="Navegación">
+      <a href="index.html#proyectos">Volver a NOVA <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="test-page">
+    <div class="test-page-heading">
+      <p class="test-eyebrow"><span></span> UNA HERRAMIENTA DE NOVA RESET STUDIO</p>
+      <h1>Descubre tu <em>Ikigai profesional.</em></h1>
+      <p>Conecta tus intereses, fortalezas y experiencia para explorar direcciones de trabajo que tengan sentido para ti.</p>
+    </div>
+
+    <div class="test-panel">
+      <div class="progress-indicator" id="progress-indicator" hidden>
+        <div class="progress-label"><span>Progreso del test</span><span>Paso <b id="current-step-num">1</b> de 7</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Progreso del test" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
+          <span id="progress-bar"></span>
+        </div>
+      </div>
+
+      <section class="test-view welcome-view" id="welcome-view">
+        <p class="created-by">BY ARLENE CAPELLÁN</p>
+        <h2>Una pausa para entender hacia dónde quieres ir.</h2>
+        <p class="welcome-copy">Este recorrido te ayuda a reunir lo que disfrutas, el impacto que te interesa y las habilidades que puedes llevar al trabajo.</p>
+        <ul class="includes-list">
+          <li><span>01</span><p>Explora tus intereses y la misión profesional que te mueve.</p></li>
+          <li><span>02</span><p>Revisa habilidades técnicas y elige tus fortalezas personales.</p></li>
+          <li><span>03</span><p>Recibe sugerencias de roles y una guía para seguir investigando.</p></li>
+          <li><span>04</span><p>Si lo deseas, envía el reporte a tu correo al terminar.</p></li>
+        </ul>
+        <p class="orientation-note">Las sugerencias son orientativas y se basan en las respuestas que compartas.</p>
+        <button class="button button-primary" id="start-assessment" type="button">Comenzar el test <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="test-view quiz-view" id="quiz-view" hidden>
+        <div id="question-container"></div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="quiz-navigation">
+          <button class="button button-back" id="prev-btn" type="button">← Anterior</button>
+          <button class="button button-primary" id="next-btn" type="button">Siguiente <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="test-view loading-view" id="loading-view" hidden aria-live="polite">
+        <span class="loader" aria-hidden="true"></span>
+        <h2>Ordenando tus respuestas...</h2>
+        <p>Preparando una lectura inicial de tus intereses y habilidades.</p>
+      </section>
+
+      <section class="test-view results-view" id="results-view" hidden>
+        <div class="results-heading">
+          <p class="created-by">TU REPORTE ESTÁ LISTO</p>
+          <h2>Tu perfil profesional</h2>
+          <p>Una lectura inicial para ayudarte a explorar posibilidades con más claridad.</p>
+        </div>
+        <div class="summary-box">
+          <h3>Tus pilares</h3>
+          <p><strong>Lo que disfrutas</strong><span id="summary-passion"></span></p>
+          <p><strong>El impacto que buscas</strong><span id="summary-mission"></span></p>
+          <p><strong>Tus fortalezas personales</strong><span id="summary-soft"></span></p>
+          <p><strong>Habilidades técnicas</strong><span id="summary-hard"></span></p>
+        </div>
+        <section class="result-block">
+          <p class="result-kicker">01 / POSIBLES DIRECCIONES</p>
+          <h3>Roles para explorar</h3>
+          <div class="result-grid" id="results-roles"></div>
+        </section>
+        <section class="result-block match-block">
+          <p class="result-kicker">02 / LECTURA INICIAL</p>
+          <h3>Cómo podrías aportar</h3>
+          <div id="results-match"></div>
+        </section>
+        <section class="result-block">
+          <p class="result-kicker">03 / EN LA PRÁCTICA</p>
+          <h3>Tareas que podrías investigar</h3>
+          <div class="result-grid" id="results-tasks"></div>
+        </section>
+        <section class="result-block">
+          <p class="result-kicker">04 / PRÓXIMOS PASOS</p>
+          <h3>Palabras clave para buscar</h3>
+          <div class="keyword-list" id="results-keywords"></div>
+        </section>
+        <section class="strategy-box">
+          <p class="result-kicker">05 / ESTRATEGIA</p>
+          <h3>Una forma de avanzar</h3>
+          <div id="results-strategy"></div>
+        </section>
+        <form class="email-box" id="email-form">
+          <p class="result-kicker">GUARDA TU REPORTE</p>
+          <h3>Envíatelo por correo</h3>
+          <p>Escribe tu dirección y confirma el envío. Tus respuestas se envían a través de Vercel y un proveedor de correo para preparar el reporte; NOVA no las guarda en una base de datos.</p>
+          <label class="visually-hidden" for="user-email-input">Tu correo electrónico</label>
+          <input type="email" id="user-email-input" name="email" placeholder="tu.correo@ejemplo.com" maxlength="254" autocomplete="email" required>
+          <label class="website-field" aria-hidden="true">Deja este campo vacío<input type="text" id="website-field" name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="button button-primary" id="send-email-btn" type="submit">Enviar reporte <span aria-hidden="true">→</span></button>
+          <p class="email-feedback" id="email-feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+        <div class="reset-row">
+          <button class="text-button" id="reset-assessment" type="button">Reiniciar el test</button>
+          <p>Usa este reporte como punto de partida y contrasta cada idea con tu experiencia y el mercado.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="test-footer-note">NOVA RESET STUDIO <span>·</span> TECH · CREATE · GROWTH</p>
+  </main>
+
+  <footer class="test-footer">
+    <div><span>© 2026 NOVA RESET STUDIO</span><span>by Arlene Capellán</span></div>
+    <p class="rights-note">Prohibida la reproducción total o parcial de este sistema, su código y el test sin autorización expresa.</p>
+    <a href="index.html#nova">Conoce NOVA <span aria-hidden="true">↗</span></a>
+  </footer>
+  <script src="test-app.js"></script>
+</body>
+</html>
